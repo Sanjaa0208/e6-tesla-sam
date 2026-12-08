@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Model Y – Дунд оврын цахилгаан SUV</title>
+<style>
+  :root{
+    --blue:#3e6ae1; --ink:#171a20; --ink2:#393c41; --mute:#5c5e62; --line:#d0d1d2; --bg:#fff; --soft:#f4f4f4;
+    --font:"Universal Sans Text","Universal Sans Display",-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);color:var(--ink);background:var(--bg);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block;width:100%;height:auto}
+  h1,h2,h3{font-weight:500;line-height:1.2;letter-spacing:-.01em}
+  h2{font-size:clamp(26px,3.8vw,38px);margin-bottom:16px}
+  h3{font-size:17px;margin-bottom:6px}
+  p{color:var(--ink2)}
+  sup{font-size:.6em;vertical-align:super}
+
+  /* Hero */
+  .hero{position:relative;min-height:100vh;color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;
+        background:#000 center/cover no-repeat;padding:12vh 24px 8vh}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.25),rgba(0,0,0,0) 35%,rgba(0,0,0,0) 65%,rgba(0,0,0,.25));pointer-events:none}
+  .hero > *{position:relative;z-index:1}
+  .hero h1{font-size:clamp(34px,6vw,56px);font-weight:500}
+  .hero .sub{color:#fff;font-size:16px;margin-top:8px;opacity:.95}
+  .hero .price{margin-top:auto;font-size:15px;color:#fff}
+  .hero .price b{font-weight:500;font-size:20px;margin-left:6px}
+  .badge{display:inline-block;margin-top:auto;padding:6px 14px;border-radius:4px;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);color:#fff;font-size:13px}
+  .hero.light{color:var(--ink)} .hero.light *{color:var(--ink)} .hero.light::after{background:none}
+  .hero.light .badge{background:rgba(0,0,0,.08)}
+
+  /* Layout */
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  .band{padding:88px 0}
+  .band.soft{background:var(--soft)}
+  .band.dark{background:#000;color:#fff}.band.dark p,.band.dark h2,.band.dark h3{color:#fff}.band.dark p{opacity:.85}
+  .center{text-align:center}
+  .lead{max-width:760px;font-size:16px}
+  .center .lead{margin:0 auto}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .split.rev .media{order:2}
+  .split img,.full img{border-radius:6px}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px;margin-top:40px}
+  .cols.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .cols h3{margin-bottom:8px}
+  .full{margin-top:48px}
+
+  /* Lineup + meet cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:40px}
+  .card{background:#fff;border-radius:6px;overflow:hidden;text-align:left;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .card img{aspect-ratio:16/10;object-fit:cover;border-radius:0}
+  .card .t{padding:18px 20px 22px}
+  .card .t h3{font-size:18px}
+  .card .t p{font-size:13px;color:var(--mute)}
+  .meet .card img{aspect-ratio:4/5}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;text-align:center;margin-top:44px}
+  .stat b{display:block;font-size:clamp(40px,5vw,56px);font-weight:500;line-height:1}
+  .stat b small{font-size:.38em;font-weight:500;margin-left:4px}
+  .stat span{display:block;margin-top:10px;color:var(--mute);font-size:13px}
+  .dark .stat span{color:#fff;opacity:.75}
+
+  /* Specs */
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:20px 0 4px}
+  .seg button{font:inherit;padding:9px 22px;border:0;background:#fff;color:var(--ink2);cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .specs{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start;margin-top:32px}
+  .specs .pic img{border-radius:6px}
+  .grp{padding:18px 0;border-top:1px solid var(--line)}
+  .grp:first-child{border-top:0;padding-top:0}
+  .grp h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:500;margin-bottom:10px}
+  .row{display:flex;justify-content:space-between;gap:20px;padding:5px 0}
+  .row dt{color:var(--mute)} .row dd{text-align:right;color:var(--ink);font-weight:500}
+  .fn{margin-top:40px;font-size:12px;color:var(--mute);max-width:900px}
+  .fn p{font-size:12px;color:var(--mute);margin-bottom:6px}
+  footer{background:var(--soft);padding:48px 0 64px;font-size:12px;color:var(--mute)}
+  footer p{font-size:12px;color:var(--mute);margin-bottom:12px;max-width:900px}
+  footer strong{color:var(--ink2);font-weight:500}
+
+  @media(max-width:860px){
+    .split,.specs{grid-template-columns:1fr;gap:28px}
+    .split.rev .media{order:0}
+    .band{padding:60px 0}
+    .hero{min-height:88vh}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ L PREMIUM HERO ============ -->
+<header class="hero light" style="background-image:url('https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-L-Hero-Desktop-NA.jpg')">
+  <h1>Model Y L Premium</h1>
+  <p class="sub">Урт баазтай (Long Wheelbase)</p>
+  <p class="price">Эхлэх үнэ <b>$63,990</b><sup>1</sup></p>
+</header>
+
+<!-- ============ LINEUP ============ -->
+<section class="band soft center">
+  <div class="wrap">
+    <h2>Model Y</h2>
+    <p class="lead">Дунд оврын цахилгаан SUV. Дөрвөн сонголт.</p>
+    <div class="cards">
+      <div class="card"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Toggle-Premium-Desktop-NA.jpg" alt="Model Y Premium"><div class="t"><h3>Model Y Premium</h3><p>Жилийн 2.99% хүү (APR) боломжтой</p></div></div>
+      <div class="card"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-L-Toggle-Desktop.jpg" alt="Model Y L Premium"><div class="t"><h3>Model Y L Premium</h3><p>Урт баазтай · Эхлэх үнэ $63,990<sup>1</sup></p></div></div>
+      <div class="card"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Toggle-Performance-Desktop-NA.jpg" alt="Model Y Performance"><div class="t"><h3>Model Y Performance</h3><p>Жилийн 3.99% хүү (APR) боломжтой</p></div></div>
+      <div class="card"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Toggle-Standard-Desktop-NA-v2.jpg" alt="Model Y"><div class="t"><h3>Model Y</h3><p>Жилийн 2.99% хүү (APR) боломжтой</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MEET MODEL Y ============ -->
+<section class="band meet center">
+  <div class="wrap">
+    <h2>Model Y-тэй танилцаарай</h2>
+    <p class="lead">Дунд оврын цахилгаан SUV<br>Model Y бүрт багтсан боломжуудтай танилцаарай.</p>
+    <div class="cards">
+      <div class="card"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Meet-Carousel-Safety-All-Devices-Dark.jpg" alt="Аюулгүй байдал"><div class="t"><h3>Аюулгүй байдал</h3></div></div>
+      <div class="card"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Meet-Carousel-Slide-2-Desktop.png" alt="Тохь тух"><div class="t"><h3>Тохь тух</h3></div></div>
+      <div class="card"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Landing-Carousel-FSD-All-Devices-Global.jpg" alt="Full Self-Driving (Supervised)"><div class="t"><h3>Full Self-Driving (Supervised)</h3></div></div>
+      <div class="card"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Meet-Carousel-Slide-Warranty-All-Devices.jpg" alt="Баталгаа"><div class="t"><h3>Баталгаа</h3></div></div>
+      <div class="card"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Meet-Carousel-Utility-All-Devices-Dark.jpg" alt="Ашиглалт"><div class="t"><h3>Ашиглалт</h3></div></div>
+      <div class="card"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Meet-Carousel-Slide-3-Desktop.png" alt="Зугаа цэнгэл"><div class="t"><h3>Зугаа цэнгэл</h3></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREMIUM ============ -->
+<header class="hero" style="background-image:url('https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Premium-Hero-Desktop-NA.jpg')">
+  <h1>Model Y Premium</h1>
+  <span class="badge">Жилийн 2.99% хүү (APR) боломжтой</span>
+</header>
+
+<section class="band dark">
+  <div class="wrap center">
+    <h2>Model Y Premium-тай танилцаарай</h2>
+    <div class="stats">
+      <div class="stat"><b>327<small>миль</small></b><span>Явах зай (EPA тооцоо)</span></div>
+      <div class="stat"><b>4.3<small>сек</small></b><span>0-ээс 60 mph хүртэл</span></div>
+      <div class="stat"><b>169<small>миль</small></b><span>15 минутын цэнэглэлтээр нэмэгдэх зай<sup>2</sup></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="center"><h2>Нарийн урласан гадна загвар</h2><p class="lead">Гадна төрх бүрийг гоо үзэмж болон агаарын урсгалын эсэргүүцлийг бодолцон нарийн зохиосон.</p></div>
+    <div class="full"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Premium-Exterior-Desktop-NA.jpg" alt="Model Y Premium-ийн гадна төрх"></div>
+    <div class="cols">
+      <div><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Exterior-Carousel-Slide-1-Desktop.png" alt="Урд хэсэг" style="aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:16px"><h3>Цэвэрхэн шугам</h3><p>Урд хэсгийн цэвэрхэн, хурц шугамууд хүчирхэг төрх өгдөг.</p></div>
+      <div><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Premium-Exterior-Carousel-Slide-2-Desktop.jpg" alt="Дугуй" style="aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:16px"><h3>Зөөлөн явалт</h3><p>Явах эд анги, обуд, дугуй хамтдаа зөөлөн явалтыг бүрдүүлдэг. Идэвхтэй болон идэвхгүй дуу намсгах систем салоныг тусгаарлаж, чимээгүй аялал өгнө.</p></div>
+      <div><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Exterior-Carousel-Slide-3-Desktop.png" alt="Хойд гэрэл" style="aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:16px"><h3>Өвөрмөц гэрэлтүүлэг</h3><p>Машиныг хөндлөн дайрсан ганц гэрэл нь биеийн хавтангаас гэрлээ тусгадаг төрлийн анхны хойд гэрэл юм.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap">
+    <div class="center"><h2>Premium тав тух</h2><p class="lead">Шилэн тааз бүхий өргөн салон долоон хүн<sup>3</sup> хүртэл тухтай сууна. Дээд зэргийн материал, дэвшилтэт боломжууд, эргэн тойрны гэрэлтүүлэг нь салоныг сэтгэл татам болгодог.</p></div>
+    <div class="cols">
+      <div><h3>Аль суудалд ч тохь тухтай</h3><p>Урд болон хойд мэдрэгч дэлгэцээр агааржуулалт, зугаа цэнгэлийн тохиргоог хялбар удирдана. HEPA шүүлтүүр агаарын чанарыг сайжруулна. Эхний хоёр эгнээний суудлыг налуулж, халааж болох ба зөөлөн даавуун материал бүх зорчигчид нэмэлт тав тух өгнө.</p></div>
+      <div><h3>Дуугаар бүрхэгдсэн орчин</h3><p>Дотогш орж, хаалгаа хаагаад тусгайлан бүтээсэн дуу тусгаарлагч шилний гайхалтай нам гүмийг мэдэрнэ үү. Дуртай дуугаа асаахад салон тань хувийн студи болно.</p></div>
+      <div><h3>Бүрэн холбогдсон</h3><p>Дуудлага тод, өгөгдөл хурдан татагдана. Таныг ойртоход хаалга, ачааны тасалгаа өөрөө түгжээгээ тайлна. Холболт болон дохионы хүрээ таныг машинтайгаа тасралтгүй холбож өгнө. Bluetooth нь танд болон зорчигчдод зугаа цэнгэл өгнө.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap center"><h2>Өргөн тасалгаа</h2>
+    <p class="lead">76 куб футын багтаамжтай тул долоон хүн<sup>3</sup> болон тэдний хэрэгтэй бүх юмыг багтаана. Таныг ойртоход ачааны тасалгаа гар хөдөлгөөнгүйгээр нээгдэх тул цүнх, хүнс, спортын хэрэгслээ хялбар ачина. Хоёр, гурав дахь эгнээний суудал<sup>3</sup> хавтгай нугалагдаж, нэмэлт зай гаргана.</p></div>
+</section>
+
+<section class="band soft">
+  <div class="wrap split">
+    <div class="media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Premium-Remote-Desktop-NA.jpg" alt="Tesla апп-аар алсаас удирдах"></div>
+    <div>
+      <h2>Хаанаас ч, хэзээ ч удирдана</h2>
+      <p class="lead">Утсаа түлхүүр болгон ашиглахаас гадна Tesla апп-аар машинаа алсаас урьдчилан тохируулах, нээх, хянах боломжтой.</p>
+      <div class="cols two" style="margin-top:28px">
+        <div><h3>Салоны температурыг тохируулах</h3><p>Суухаасаа өмнө салоноо халаах эсвэл хөргөнө. Pet Mode нь таныг эзгүй үед тэжээвэр амьтныг тухтай байлгаж, Camp Mode нь кемпингийн үеэр салоныг дулаахан байлгана.</p></div>
+        <div><h3>Нэг товшилтоор түгжих, тайлах</h3><p>Та байхгүй үед бусдад нэвтрэх эрх олгоно.</p></div>
+        <div><h3>Машинаа хянах</h3><p>Sentry Mode-г асааж, хараа хяналтгүй үед машины эргэн тойрныг ажиглана.</p></div>
+        <div><h3>Цэнэгээ хянах</h3><p>Цэнэглэх хуваарь тохируулах, цэнэглэлтийг эхлүүлэх болон зогсоох, цэнэглэлтийн явцыг харах боломжтой.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split rev">
+    <div class="media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Premium-Safety-Desktop-NA.jpg" alt="Model Y Premium-ийн аюулгүй байдал"></div>
+    <div>
+      <h2>Таны аюулгүй байдлын төлөө бүтээсэн</h2>
+      <p class="lead" style="margin-bottom:14px">Tesla-д аюулгүй байдал хамгийн эн тэргүүнд ордог. Tesla машин бүр цохилт шингээх бүс, зорчигчийн тасалгаа руу нэвтрэлтээс сэргийлэх хатуу бүтэц, олон дэр (airbag)-тэй бөгөөд зорчигчдыг хамгаална.</p>
+      <p class="lead" style="margin-bottom:14px">Идэвхтэй аюулгүйн боломжууд цохилтын хүнд байдлыг бууруулах, эсвэл ослоос бүрмөсөн сэргийлэхэд тусална. Forward Collision Warning, Active Emergency Braking, Lane Departure Avoidance нь стандарт тоноглолд орно.</p>
+      <p class="lead">Идэвхгүй болон идэвхтэй аюулгүйн системүүд хамтдаа Tesla машиныг гэмтэх магадлал хамгийн бага, дэлхийн хамгийн аюулгүй машин болгоход чиглэсэн.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap">
+    <div class="center"><h2>Аяллын ирээдүй бол автомат жолоодлого</h2><p class="lead">Саад тотгор хэт ойртоход Automatic Emergency Braking, эгнээнээсээ гарахаас сэргийлэх Lane Departure Avoidance зэрэг идэвхтэй аюулгүйн боломжуудтай. Илүү олон боломж нээхийн тулд Full Self-Driving (Supervised)-д шилжиж болно.</p></div>
+    <div class="full"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Future-of-Travel-is-Autonomous-V15-Desktop-Poster.jpg" alt="Автомат аялал"></div>
+    <div class="cols">
+      <div><h3>Full Self-Driving (Supervised)</h3><p>Таны хяналт дор илүү идэвхтэй удирдамж, жолоодлогын тусламж үзүүлэхэд зориулсан дэвшилтэт жолоочийн туслах боломжуудын иж бүрдэл.<sup>4</sup></p></div>
+      <div><h3>Урд камерууд</h3><p>Илүү сайн харагдац нь аюулгүй байдал, хялбар зогсоол болон жолоочийн туслах боломжуудад тусална.</p></div>
+      <div><h3>Сохор бүсийн хяналт</h3><p>Анхааруулах гэрэл болон дэлгэц дээрх дүрслэл нь эргэн тойрноо аюулгүй шалгахад тусална.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap cols two" style="margin-top:0">
+    <div><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-V2L-Desktop-Poster.jpg" alt="Машинаас цахилгаан авах" style="aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:18px"><h3>Хаана ч цахилгаантай</h3><p>Машинаа зөөврийн цахилгаан сан болгоорой. Машины батерей болон Tesla Outlet Adapter ашиглан гэрэл, зөөврийн компьютер, хөргөгч, халаагуур, цахилгаан багаж зэрэг төхөөрөмжийг тэжээнэ.</p></div>
+    <div><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-V2H-Desktop-Poster.jpg" alt="Машинаас гэрт цахилгаан өгөх" style="aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:18px"><h3>Бусадтай хуваалцах хүч</h3><p>Машины батерей болон Tesla Outlet Adapter ашиглан өрөөний халаагуур, цахилгаан дугуй, цахилгаан багаж зэрэг бусад төхөөрөмжийг тэжээнэ.<sup>5</sup> Powerwall 3-тай бол машины батерейд хадгалсан энергийг гэрийн нөөц цахилгааны хугацааг уртасгахад ашиглаж болно.</p></div>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap">
+    <h2 class="center">Model Y Premium-ийн үзүүлэлтүүд</h2>
+    <div class="center"><div class="seg" role="group" aria-label="Хөтлөгч"><button data-spec="premAWD" aria-pressed="true">Бүх дугуй хөтлөгч (AWD)</button><button data-spec="premRWD" aria-pressed="false">Хойд дугуй хөтлөгч (RWD)</button></div></div>
+    <div class="specs" data-target="premAWD"></div>
+    <div class="fn">
+      <p><sup>1</sup> Үнэд хүргэлт болон захиалгын хураамж, татвар болон бусад хураамж ороогүй. Өөрчлөгдөж болно. Model Y L Premium-ийн эхлэх үнэ хүргэлт, захиалгын хураамжтай (татвар болон бусад хураамжгүй) $65,630 болно.</p>
+      <p><sup>2</sup> 15 минутад нэмэгдэх зайг тогтмол хурдны өгөгдөл дээр тулгуурлан тооцсон.</p>
+      <p><sup>3</sup> Зөвхөн долоон суудалтай тохиргоотой Model Y Premium All-Wheel Drive-д боломжтой.</p>
+      <p><sup>4</sup> Full Self-Driving (Supervised) нь жолоочийг үргэлж анхаарал тавьж байхыг шаарддаг бөгөөд машиныг бүрэн автомат болгодоггүй.</p>
+      <p><sup>5</sup> Тоног төхөөрөмжийг тусад нь зарна.</p>
+      <p>Машиныг зөвхөн жишээ болгон үзүүлсэн. Бодит загвар өөр байж болно.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band center" style="padding-bottom:0"><div class="wrap"><h2>Model Y Premium</h2><div class="full" style="margin-top:28px"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Premium-End-Desktop-NA.jpg" alt="Model Y Premium"></div></div></section>
+
+<!-- ============ PERFORMANCE ============ -->
+<header class="hero" style="background-image:url('https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Performance-Hero-Desktop-NA.jpg');margin-top:88px">
+  <h1>Model Y Performance</h1>
+  <span class="badge">Жилийн 3.99% хүү (APR) боломжтой</span>
+</header>
+
+<section class="band dark">
+  <div class="wrap center">
+    <h2>Model Y Performance-тай танилцаарай</h2>
+    <div class="stats">
+      <div class="stat"><b>306<small>миль</small></b><span>Явах зай (EPA тооцоо)</span></div>
+      <div class="stat"><b>3.3<small>сек</small></b><span>0-ээс 60 mph хүртэл<sup>2</sup></span></div>
+      <div class="stat"><b>155<small>mph</small></b><span>Дээд хурд</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="center"><h2>Адреналиний дээд түвшин</h2><p class="lead">Model Y Performance таны жолоодлогын хэв маяг, хурд, замын нөхцөлд зохицон, явалтыг зөөлөн байлгаж, зүрхийг тань хөдөлгөнө.</p></div>
+    <div class="cols">
+      <div><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Performance-Performance-Desktop-NA.jpg" alt="Илүү сайн гүйцэтгэл" style="aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:16px"><h3>Илүү сайн гүйцэтгэл</h3><p>Хурдтай явахдаа хяналтаа алдахгүй. Машины хүрээний загвар болон дугуйны байрлал нь огцом эргэлт, урт нумд Model Y Performance-ийг мэдрэг байлгадаг.</p></div>
+      <div><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Performance-Energy-Desktop.png" alt="Илүү их энерги" style="aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:16px"><h3>Илүү их энерги</h3><p>Шинэчилсэн батерейны эсүүд нэг цэнэглэлтээр илүү хол явуулна. Тэд илүү их энерги хадгалдаг тул явах зайг 306 миль (EPA тооцоо) хүртэл нэмэгдүүлнэ.</p></div>
+      <div><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Performance-Suspension-Desktop.png" alt="Дасан зохицох явах эд анги" style="aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-bottom:16px"><h3>Дасан зохицох явах эд анги</h3><p>Зам болон жолоодлогын байдлаас хамаарч өөрчлөгддөг явах эд ангийн ачаар өндөр хурдтай үед болон ухарч товойсон замд ч машин тогтвортой байна.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap">
+    <div class="center"><h2>Боловсронгуй гүйцэтгэл</h2><p class="lead">Өдөр тутмын жолоодлого болон задгай замд адилхан сайн гүйцэтгэл үзүүлэхээр бүтээсэн.</p></div>
+    <div class="cols two">
+      <div><h3>Жинхэнэ хяналт</h3><p>Бараг ямар ч нөхцөл, орчинд жолоодоорой — обуд, дугуй, тоормосны калипер нь хамгийн мэдрэг байхаар бүтээгдсэн тул жолооны хяналт илүү нарийн болно.</p></div>
+      <div><h3>Маш сайн аэродинамик</h3><p>Илүү аэродинамик урд хойд бампер болон шинэ нүүрстөрөгчийн спойлероор илүү хол, илүү хурдан явна. Мөн хойд спойлерын уртыг нэмсэн нь агаарын эсэргүүцлийг багасгаж, өндөр хурдтай үед замтай нягт зууралдсан мэдрэмж өгнө.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="center"><h2>Гар урлалын салон</h2><p class="lead">Model Y Performance-ийн салоны материалыг гараар урласан тул гадаргуу, суудал бүр тухтай.</p></div>
+    <div class="cols">
+      <div><h3>Чанартай тав тух</h3><p>Салоныг дээд зэргийн материал болон vegan арьсаар чимж, хаалга ба тоолуурын самбарт нүүрстөрөгчийн эслэгэн оруулга хийсэн. Дуу шингээх материал болон дуу тусгаарлагч шил нь замын чимээг таслан, салоныг нам гүм байлгаж, тань амрах боломж олгоно.</p></div>
+      <div><h3>Гүйцэтгэлд бэлэн</h3><p>Эхний эгнээнд халаалттай, салхивчтай спорт суудал. Өнцөг эргэхэд тогтоох өргөтгөсөн хажуугийн дэмжлэгтэй. Цахилгаанаар сунгадаг гуяны түшлэг нь эхний эгнээний зорчигчдод нэмэлт тав тух өгнө. Хоёр дахь эгнээний суудал нүхэн хээтэй, халаалттай, налуулах боломжтой.</p></div>
+      <div><h3>Нэг товшилтын зайд</h3><p>Сайжруулсан 16 инчийн төвийн мэдрэгч дэлгэц нь өндөр нягтралтай дүрс, маш хурдан хариу үйлдэлтэй, хүрээ бараг үгүй загвартай. Хоёр дахь эгнээний 8 инчийн дэлгэцээр зорчигчид өөрсдийн тохиргоог хялбар удирдана.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap">
+    <div class="center"><h2>Full Self-Driving (Supervised) таныг гэрт тань хүргэнэ</h2><p class="lead">Бүх хүчээ дайчлаарай. Өдрийн төгсгөлд Full Self-Driving (Supervised)-г идэвхжүүлбэл Model Y таныг гэрт тань хүргэж өгнө. Full Self-Driving (Supervised) нь илүү олон боломж нээнэ. Tesla машин бүр саад хэт ойртоход Automatic Emergency Braking, эгнээнээсээ гарахаас сэргийлэх Lane Departure Avoidance зэрэг идэвхтэй аюулгүйн боломжтой. Боломжууд нь орон нутгийн засгийн газрын зөвшөөрлөөс хамаарна.</p></div>
+    <div class="cols">
+      <div><h3>Full Self-Driving (Supervised)</h3><p>Таны хяналт дор илүү идэвхтэй удирдамж, жолоодлогын тусламж үзүүлэхэд зориулсан дэвшилтэт жолоочийн туслах боломжуудын иж бүрдэл.<sup>3</sup></p></div>
+      <div><h3>Урд камерууд</h3><p>Илүү сайн харагдац нь аюулгүй байдал, хялбар зогсоол болон жолоочийн туслах боломжуудад тусална.</p></div>
+      <div><h3>Сохор бүсийн хяналт</h3><p>Анхааруулах гэрэл болон дэлгэц дээрх дүрслэл нь эргэн тойрноо аюулгүй шалгахад тусална.</p></div>
+      <div><h3>Хаана ч цахилгаантай</h3><p>Машинаа зөөврийн цахилгаан сан болгоорой. Машины батерей болон Tesla Outlet Adapter ашиглан гэрэл, зөөврийн компьютер, хөргөгч, халаагуур, цахилгаан багаж зэрэг төхөөрөмжийг тэжээнэ.</p></div>
+      <div><h3>Бусадтай хуваалцах хүч</h3><p>Машины батерей болон Tesla Outlet Adapter ашиглан өрөөний халаагуур, цахилгаан дугуй, цахилгаан багаж зэрэг бусад төхөөрөмжийг тэжээнэ.<sup>4</sup> Powerwall 3-тай бол машины батерейд хадгалсан энергийг гэрийн нөөц цахилгааны хугацааг уртасгахад ашиглаж болно.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="center">Model Y Performance-ийн үзүүлэлтүүд</h2>
+    <div class="specs" data-target="perf"></div>
+    <div class="fn">
+      <p><sup>1</sup> Үнэд хүргэлт болон захиалгын хураамж, татвар болон бусад хураамж ороогүй. Өөрчлөгдөж болно.</p>
+      <p><sup>2</sup> Rollout хасагдсан.</p>
+      <p><sup>3</sup> Full Self-Driving (Supervised) нь жолоочийг үргэлж анхаарал тавьж байхыг шаарддаг бөгөөд машиныг бүрэн автомат болгодоггүй.</p>
+      <p><sup>4</sup> Тоног төхөөрөмжийг тусад нь зарна.</p>
+      <p><sup>5</sup> 15 минутад нэмэгдэх зайг тогтмол хурдны өгөгдөл дээр тулгуурлан тооцсон.</p>
+      <p>Машиныг зөвхөн жишээ болгон үзүүлсэн. Бодит загвар өөр байж болно.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band center" style="padding:0"><div class="wrap"><h2>Model Y Performance</h2><div class="full" style="margin-top:28px"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Performance-End-Desktop.png" alt="Model Y Performance"></div></div></section>
+
+<!-- ============ MODEL Y (STANDARD) ============ -->
+<header class="hero light" style="background-image:url('https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Hero-Desktop-US.jpg');margin-top:88px">
+  <h1>Model Y</h1>
+  <span class="badge">Жилийн 2.99% хүү (APR) боломжтой</span>
+</header>
+
+<section class="band dark">
+  <div class="wrap center">
+    <h2>Model Y-тэй танилцаарай</h2>
+    <div class="stats">
+      <div class="stat"><b>348<small>миль</small></b><span>Явах зай (EPA тооцоо)</span></div>
+      <div class="stat"><b>5<small>одтой</small></b><span>Аюулгүй байдлын үнэлгээ<sup>2</sup></span></div>
+      <div class="stat"><b>74<small>куб фут</small></b><span>Ачааны багтаамж</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div class="media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Standard-Everything-Desktop-NA-Poster.jpg" alt="Намрын замаар явж буй Model Y"></div>
+    <div>
+      <h2>Хүссэн бүхэн тань</h2>
+      <p class="lead">Хэн бүхэнд, аялал бүрт. Спорт маягаар тохируулсан гадна төрх нь хурц шугам, нарийн гадаргуу, налуу дээвэр, шинэ аэродинамик хөнгөн цагаан обудтай бөгөөд ер бусын үр ашигтай. Илүү хол, илүү хурдан, бага энергитэй явна.</p>
+      <div class="cols" style="margin-top:28px;grid-template-columns:1fr">
+        <div><h3>Таван хүний суудал</h3><p>Гэр бүл, найзуудаа авч явна уу — таван хүн хүртэл суудалтай.</p></div>
+        <div><h3>Ачаагаа ачаарай</h3><p>Бүх хүний ачаа тээшийг 74 куб футын ачааны тасалгаанд багтаана. Хоёр дахь эгнээний суудлыг хавтгай нугалж, дугуй, кемпингийн хэрэгсэл зэргийг хийнэ.</p></div>
+        <div><h3>Тухлан суугаарай</h3><p>Өргөн салон, халаалттай урд суудал, зөөлөн даавуун материалтай, зөөлөн тухтай явалтыг мэдэрнэ үү.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap split rev">
+    <div class="media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Standard-Efficiency-Desktop.jpg" alt="Үр ашиг"></div>
+    <div><h2>Ер бусын үр ашиг</h2><p class="lead">Model Y бол АНУ-д хамгийн үр ашигтай цахилгаан SUV юм.<sup>3</sup> Үр ашиг өндөр байх тусам цаг хугацаанд цэнэглэлтийн зардал багасна.</p></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div class="media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Standard-More-Desktop-NA-Poster.jpg" alt="Зугаа цэнгэл"></div>
+    <div><h2>Машинаас илүү зүйл</h2><p class="lead">Model Y-д зугаа цэнгэл бүгд багтсан. Дуртай газартаа зогсоод, төвийн 16 инчийн дэлгэцээр хөгжим, кино, тоглоом тоглуулаарай.<sup>4</sup> Camp Mode-г асаавал салон тухтай хэвээр байх тул стрийм үзэх, амрах, эсвэл шөнийг өнгөрөөх боломжтой.</p></div>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap">
+    <div class="split rev">
+      <div class="media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Standard-Connected-Desktop-NA-Poster.jpg" alt="Үргэлж холбоотой"></div>
+      <div><h2>Үргэлж холбоотой</h2><p class="lead">Tesla апп-аар утаснаасаа машинаа хаанаас ч алсаас хянаж, удирдана.</p></div>
+    </div>
+    <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <div><h3>Алсын температур тохируулга</h3><p>Явахаасаа өмнө салоны температурыг тохируулж, тухтай орчинд суугаарай.</p></div>
+      <div><h3>Утсан түлхүүр</h3><p>Түлхүүрээ мартахгүй. Ирэхэд утсан түлхүүрээр тайлж, эсвэл Remote Access-ээр түгжиж, тайлна.</p></div>
+      <div><h3>Pet Mode</h3><p>Таныг эзгүй үед Pet Mode-г асааж, хамт яваа тэжээвэр амьтнаа аюулгүй, дулаахан байлгана.</p></div>
+      <div><h3>Sentry Mode</h3><p>Хараа хяналтгүй үед Sentry Mode-г асааж, машины эргэн тойрныг ажиглана.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="center"><h2>Аяллын ирээдүй бол автомат жолоодлого</h2><p class="lead">Саад тотгор хэт ойртоход Automatic Emergency Braking, эгнээнээсээ гарахаас сэргийлэх Lane Departure Avoidance зэрэг идэвхтэй аюулгүйн боломжуудтай. Илүү олон боломж нээхийн тулд Full Self-Driving (Supervised)-д шилжиж болно.</p></div>
+    <div class="cols">
+      <div><h3>Full Self-Driving (Supervised)</h3><p>Таны хяналт дор илүү идэвхтэй удирдамж, жолоодлогын тусламж үзүүлэхэд зориулсан дэвшилтэт жолоочийн туслах боломжуудын иж бүрдэл.<sup>5</sup></p></div>
+      <div><h3>Урд камерууд</h3><p>Илүү сайн харагдац нь аюулгүй байдал, хялбар зогсоол болон Actually Smart Summon зэрэг жолоочийн туслах боломжуудад тусална.</p></div>
+      <div><h3>Сохор бүсийн хяналт</h3><p>Анхааруулах гэрэл болон дэлгэц дээрх дүрслэл нь эргэн тойрноо аюулгүй шалгахад тусална.</p></div>
+      <div><h3>Хаана ч цахилгаантай</h3><p>Машинаа зөөврийн цахилгаан сан болгоорой. Машины батерей болон Tesla Outlet Adapter ашиглан гэрэл, зөөврийн компьютер, хөргөгч, халаагуур, цахилгаан багаж зэрэг төхөөрөмжийг тэжээнэ.</p></div>
+      <div><h3>Бусадтай хуваалцах хүч</h3><p>Машины батерей болон Tesla Outlet Adapter ашиглан өрөөний халаагуур, цахилгаан дугуй, цахилгаан багаж зэрэг бусад төхөөрөмжийг тэжээнэ.<sup>6</sup> Powerwall 3-тай бол машины батерейд хадгалсан энергийг гэрийн нөөц цахилгааны хугацааг уртасгахад ашиглаж болно.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap split">
+    <div class="media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Standard-Safety-Desktop-NA.jpg" alt="Model Y-ийн аюулгүй байдал"></div>
+    <div>
+      <h2>Таны аюулгүй байдлын төлөө бүтээсэн</h2>
+      <p class="lead" style="margin-bottom:14px">Tesla-д аюулгүй байдал хамгийн эн тэргүүнд ордог. Tesla машин бүр цохилт шингээх бүс, зорчигчийн тасалгаа руу нэвтрэлтээс сэргийлэх хатуу бүтэц, олон дэр (airbag)-тэй бөгөөд зорчигчдыг хамгаална.</p>
+      <p class="lead" style="margin-bottom:14px">Идэвхтэй аюулгүйн боломжууд цохилтын хүнд байдлыг бууруулах, эсвэл ослоос бүрмөсөн сэргийлэхэд тусална. Forward Collision Warning, Active Emergency Braking, Lane Departure Avoidance нь стандарт тоноглолд орно.</p>
+      <p class="lead">Идэвхгүй болон идэвхтэй аюулгүйн системүүд хамтдаа Tesla машиныг гэмтэх магадлал маш бага, дэлхийн хамгийн аюулгүй машин болгоход чиглэсэн.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap">
+    <div class="split rev">
+      <div class="media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Standard-Range-Desktop.jpg" alt="Явах зай"></div>
+      <div><h2>Танд хэрэгтэй бүх явах зай</h2><p class="lead">Нэг цэнэглэлтээр EPA тооцоогоор 348 миль хүртэл явна. Урт аялалд Trip Planner ашиглавал таны Tesla замд Supercharging зогсоол нэмж өгнө.</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>15<small>мин</small></b><span>166 миль хүртэл нэмж цэнэглэнэ<sup>7</sup></span></div>
+      <div class="stat"><b>80,000<small>+</small></b><span>Дэлхийн Supercharger</span></div>
+      <div class="stat"><b>99<small>%</small></b><span>Supercharger-ийн ажиллагаа</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="split">
+      <div class="media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Standard-Affordable-Desktop-NA.jpg" alt="Боломжийн үнэтэй"></div>
+      <div><h2>Бензин машинаас илүү хэмнэлттэй</h2><p class="lead">Хаана ч хялбар, хямд цэнэглэхээс эхлээд маш бага засвар үйлчилгээ хүртэл — Model Y-ийг эзэмших зардал ихэвчлэн ижил төрлийн бензин машинаас бага байдаг.</p></div>
+    </div>
+    <div class="cols">
+      <div><h3>Цэнэглэх зардал бага</h3><p>Цахилгаан нь ихэвчлэн бензинээс хямд. Шөнөжин гэртээ цэнэглэвэл хямд тарифаар цэнэглээд, өглөө нь хангалттай явах зайтай гарна.</p></div>
+      <div><h3>Засвар үйлчилгээ бараг шаардахгүй</h3><p>Тос солих, тохируулга хийх, утааны шалгалт хийх шаардлагагүй. Зөвхөн угаагч шингэнээ нэмж, дугуйгаа сэлгэхэд л хангалттай.</p></div>
+      <div><h3>Солих эд анги цөөн</h3><p>Бензин машины хөдөлгүүр 1,000 гаруй хөдлөх эд ангитай бол Tesla-гийн хөтлөгч ойролцоогоор 20-той. Хөдлөх эд анги цөөн байх нь цаг хугацаанд засвар цөөн, найдвартай байхыг илэрхийлнэ.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap">
+    <h2 class="center">Model Y-ийн үзүүлэлтүүд</h2>
+    <div class="specs" data-target="std"></div>
+    <div class="fn">
+      <p><sup>1</sup> Үнэд хүргэлт болон захиалгын хураамж, татвар болон бусад хураамж ороогүй. Өөрчлөгдөж болно.</p>
+      <p><sup>2</sup> Засгийн газрын 5 одтой аюулгүй байдлын үнэлгээ нь АНУ-ын Хурдны замын хөдөлгөөний аюулгүй байдлын захиргааны (NHTSA) New Car Assessment Program-ын нэг хэсэг юм.</p>
+      <p><sup>3</sup> 2026 оны 3-р сарын 25-ны байдлаарх 2026 оны Model Y RWD (18 инчийн обудтай)-ийн EPA MPGe мэдээлэлд үндэслэсэн.</p>
+      <p><sup>4</sup> Гуравдагч талын захиалга шаардлагатай байж болно.</p>
+      <p><sup>5</sup> Full Self-Driving (Supervised) нь жолоочийг үргэлж анхаарал тавьж байхыг шаарддаг бөгөөд машиныг бүрэн автомат болгодоггүй.</p>
+      <p><sup>6</sup> Тоног төхөөрөмжийг тусад нь зарна.</p>
+      <p><sup>7</sup> 15 минутад нэмэгдэх зайг тогтмол хурдны өгөгдөл дээр тулгуурлан тооцсон.</p>
+      <p>Машиныг зөвхөн жишээ болгон үзүүлсэн. Бодит загвар өөр байж болно.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band center" style="padding:0"><div class="wrap"><h2>Model Y</h2><div class="full" style="margin-top:28px"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-Standard-End-Desktop-NA.jpg" alt="Model Y"></div></div></section>
+
+<!-- ============ MODEL Y L ============ -->
+<header class="hero light" style="background-image:url('https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-L-Hero-Desktop-NA.jpg');margin-top:88px">
+  <h1>Model Y L Premium</h1>
+  <p class="sub">Урт баазтай (Long Wheelbase)</p>
+  <p class="price">Эхлэх үнэ <b>$63,990</b><sup>1</sup></p>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <div class="split">
+      <div class="media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-L-Hyper-Carousel-Slide-1-Desktop.jpg" alt="Model Y L-ийн салон"></div>
+      <div><h2>Нарийн тохируулсан салон</h2><p class="lead">Дээд зэргийн, гараар урласан даавуун материалтай гурван эгнээний өргөн салон, маш нам гүм, уян хатан орон зай нь 89 куб футын<sup>3</sup> ачааны багтаамжтай, тав тух болон багтаамжийг дээд зэргээр хослуулсан.</p></div>
+    </div>
+    <div class="cols">
+      <div><h3>Дээд зэргийн тав тух</h3><p>Салоныг толгойн дээрх зай, хөлийн зай, тав тухыг дээд зэргээр нэмэгдүүлэхээр зохиосон. Хоёр дахь эгнээний captain суудал нь цахилгаан гар түшлэгтэй, нэг товшилтоор нугалагдах, салхивчтай, халаалттай. Гурав дахь эгнээний суудал цахилгаанаар налуулагдах, халаалттай, нэг товшилтоор нугалагдах, салхивчтай агааржуулалттай.</p></div>
+      <div><h3>Өргөн, олон талт салон</h3><p>Уртасгасан баазын ачаар хөлийн зай эсвэл ачааны зайн аль нэгийг нь илүү эрхэмлэн сонгох боломжтой уян хатан салон бий болсон. Гараар урласан материал, эхний болон хоёр дахь эгнээний мэдрэгч дэлгэц, дуут удирдлагад зориулсан хоёр, гурав дахь эгнээний нэмэлт микрофонтой.</p></div>
+      <div><h3>Тайван, нам гүм явалт</h3><p>Дуу тусгаарлагч шил, шинэчилсэн явах эд анги, дугуй нь замын чимээг багасгана. Нам гүмийг эдэлж, эсвэл 18 чанга яригч, 1 subwoofer-тэй Tesla Audio системээр дуртай дуугаа сонсоорой.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap">
+    <div class="split rev">
+      <div class="media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-L-Sleek-Desktop-Poster.jpg" alt="Model Y L-ийн хажуугийн төрх"></div>
+      <div><h2>Гоолиг, боловсронгуй</h2><p class="lead">Урт баазтай, сайжруулсан явах эд анги нь машины гоолиг гадна төрхийг тодорхойлдог бөгөөд хоёр, гурав дахь эгнээний зорчигчид илүү хялбар суух, буухад тусална. Цахилгаан удирдлагатай амортизатор замын нөхцөлд зохицон явалтыг сайжруулж, динамикаар тохируулсан явах эд анги хоёр, гурав дахь эгнээнд нэмэлт тав тух өгнө.</p></div>
+    </div>
+    <div class="cols two">
+      <div><h3>Нэгдмэл үр ашиг</h3><p>Уртасгасан дээвэр болон боловсронгуй биеийн хэлбэр нь машиныг тойрох агаарын урсгалыг дээд зэргээр сайжруулж, үр ашгийг нэмэгдүүлснээр илүү хол явна. Хойд спойлер өндөр хурдтай үед өргөх хүчийг бууруулж, гүйцэтгэлийг улам сайжруулна.</p></div>
+      <div><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-L-Hyper-Carousel-Slide-3-Desktop.jpg" alt="Model Y L" style="aspect-ratio:16/9;object-fit:cover;border-radius:6px"></div>
+    </div>
+    <div class="cols two">
+      <div><h3>Хаана ч цахилгаантай</h3><p>Машинаа зөөврийн цахилгаан сан болгоорой. Машины батерей болон Tesla Outlet Adapter ашиглан гэрэл, зөөврийн компьютер, хөргөгч, халаагуур, цахилгаан багаж зэрэг төхөөрөмжийг тэжээнэ.</p></div>
+      <div><h3>Бусадтай хуваалцах хүч</h3><p>Машины батерей болон Tesla Outlet Adapter ашиглан өрөөний халаагуур, цахилгаан дугуй, цахилгаан багаж зэрэг бусад төхөөрөмжийг тэжээнэ.<sup>4</sup> Powerwall 3-тай бол машины батерейд хадгалсан энергийг гэрийн нөөц цахилгааны хугацааг уртасгахад ашиглаж болно.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div class="media"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-L-Safety-Desktop-NA.jpg" alt="Аюулгүй байдлын төлөө бүтээсэн"></div>
+    <div>
+      <h2>Таны аюулгүй байдлын төлөө бүтээсэн</h2>
+      <p class="lead" style="margin-bottom:22px">Tesla-д аюулгүй байдал хамгийн эн тэргүүнд ордог. Tesla машин бүр цохилт шингээх бүс, зорчигчийн тасалгаа руу нэвтрэлтийг багасгах хатуу бүтэц, олон дэр (airbag)-тэй бөгөөд зорчигчдыг хамгаална.</p>
+      <h3>Бүтцийн аюулгүй байдал</h3><p style="margin-bottom:16px">Бат бөх биеийн бүтэцтэй, гурван эгнээний бүгдэд дэртэй. Хоёр дахь эгнээнд нэмэлт цонхны болон бүслүүрийн дэр, гурав дахь эгнээнд хажуугийн дэртэй. Шалны батерей нь хүндийн төвийг намсгаж, онхолдох эрсдэлийг бууруулахад тусална.</p>
+      <h3>Идэвхтэй аюулгүй байдал</h3><p>Цохилтын хүнд байдлыг бууруулах, эсвэл ослоос бүрмөсөн сэргийлэхэд тусалдаг идэвхтэй аюулгүйн боломжтой. Forward Collision Warning, Active Emergency Braking, Lane Departure Avoidance бүгд стандарт тоноглолд орно.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap">
+    <div class="center"><h2>Аяллын ирээдүй бол автомат жолоодлого</h2><p class="lead">Саад тотгор хэт ойртоход Automatic Emergency Braking, эгнээнээсээ гарахаас сэргийлэх Lane Departure Avoidance зэрэг идэвхтэй аюулгүйн боломжуудтай. Илүү олон боломж нээхийн тулд Full Self-Driving (Supervised)-д шилжиж болно.</p></div>
+    <div class="cols">
+      <div><h3>Full Self-Driving (Supervised)</h3><p>Таны хяналт дор илүү идэвхтэй удирдамж, жолоодлогын тусламж үзүүлэхэд зориулсан дэвшилтэт жолоочийн туслах боломжуудын иж бүрдэл.<sup>5</sup></p></div>
+      <div><h3>Урд камерууд</h3><p>Илүү сайн харагдац нь аюулгүй байдал, хялбар зогсоол болон жолоочийн туслах боломжуудад тусална.</p></div>
+      <div><h3>Сохор бүсийн хяналт</h3><p>Анхааруулах гэрэл болон дэлгэц дээрх дүрслэл нь эргэн тойрноо аюулгүй шалгахад тусална.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="center">Model Y L Premium-ийн үзүүлэлтүүд</h2>
+    <div class="specs" data-target="yl"></div>
+    <div class="fn">
+      <p><sup>1</sup> Үнэд хүргэлт болон захиалгын хураамж, татвар болон бусад хураамж ороогүй. Өөрчлөгдөж болно. Model Y L Premium-ийн эхлэх үнэ хүргэлт, захиалгын хураамжтай (татвар болон бусад хураамжгүй) $65,630 болно.</p>
+      <p><sup>2</sup> 15 минутад нэмэгдэх зайг тогтмол хурдны өгөгдөл дээр тулгуурлан тооцсон.</p>
+      <p><sup>3</sup> Дунд болон хойд эгнээний суудлыг хавтгай нугалсан үеийн ачааны хамгийн их багтаамж.</p>
+      <p><sup>4</sup> Тоног төхөөрөмжийг тусад нь зарна.</p>
+      <p><sup>5</sup> Full Self-Driving Capability нь жолоочийг үргэлж анхаарал тавьж байхыг шаарддаг бөгөөд машиныг бүрэн автомат болгодоггүй.</p>
+      <p>Машиныг зөвхөн жишээ болгон үзүүлсэн. Бодит загвар өөр байж болно. Гадаадад борлуулдаг загварыг үзүүлсэн.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band center" style="padding:0"><div class="wrap"><h2>Model Y L Premium</h2><p style="color:var(--mute)">Урт баазтай (Long Wheelbase)</p><div class="full" style="margin-top:28px"><img src="https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-L-End-Desktop-NA.jpg" alt="Model Y L Premium"></div></div></section>
+
+<footer style="margin-top:88px">
+  <div class="wrap">
+    <p><strong>Бензин машинаа Tesla-гаар солиход 2,000 миль үнэгүй Supercharging аваарай</strong></p>
+    <p>Урамшуулалд бензин эсвэл эрлийз (hybrid) машинаа бүрэн солилцсон байх шаардлагатай бөгөөд урамшуулал өөрчлөгдөх эсвэл хэзээ ч дуусгавар болж болно. Supercharging миль нь хүргэлтээс хойш хоёр жилийн дараа дуусах бөгөөд хойшлуулах, шилжүүлэх, бэлнээр авах боломжгүй. Түгжрэлийн хураамж зэрэг Supercharging-тэй холбоотой хураамж хэвээр үлдэнэ. Хуучин машин болон B2B борлуулалт хамрагдахгүй. Солилцоо ямар нэг шалтгаанаар дуусаагүй бол урамшууллын милийг хүчингүй болгож болно. Бодит миль нь жолоодлогын зан араншин, орчноос хамаарч өөр байж болно. Нөхцөл, болзол үйлчилнэ.</p>
+    <p>15 минутад нэмэгдэх зайг хурдны замд 65 mph тогтмол хурдтай явах үеийн машины үр ашигт үндэслэсэн. Бодит явах зай болон цэнэглэлтийн гүйцэтгэл нь Supercharger-ийн төрөл, машины тохиргоо, цэнэглэлтийн түвшин, батерейны температур, хурд, цаг агаар, өндөр нам зэрэг олон хүчин зүйлээс хамаарч өөр байж болно.</p>
+    <p>Өгөгдлийн хэрэглээ өндөртэй зарим боломж (газрын зураг, навигаци, дуут удирдлага зэрэг) нь наад зах нь Standard Connectivity шаарддаг. Үүрэн холбооны өгөгдөл болон гуравдагч талын лиценз ашигладаг боломжууд өөрчлөгдөж болно.</p>
+    <p>Tesla © 2026</p>
+  </div>
+</footer>
+
+<script>
+const IMG = f => "https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/" + f;
+const W4 = "4 жил буюу 50,000 миль, аль нь түрүүлж хүрэх";
+const W8 = "8 жил буюу 120,000 миль, аль нь түрүүлж хүрэх";
+const mirrors = "Толь нугалсан: 78.0\"<br>Толь дэлгэсэн: 83.8\"";
+const mirrors2 = "Толь нугалсан: 78\"<br>Толь дэлгэсэн: 83.8\"";
+const AWD = "Хос моторт бүх дугуй хөтлөгч (AWD)";
+
+const SPECS = {
+  premAWD:{ img:"Model-Y-2-Specs-LR-AWD-Desktop-Imperial.png", alt:"Model Y-ийн үзүүлэлт", groups:[
+    ["Хөтлөгч",[["Явах зай (EPA тооцоо)","327 миль"],["Хурдатгал","4.3 сек (0-60 mph)"],["Хөтлөгч",AWD]]],
+    ["Хэмжээ",[["Жин (хоосон)","4,473 фунт"],["Ачааны багтаамж","76 куб фут"],["Обуд","19\" эсвэл 20\""],["Суудал","7 суудал хүртэл"],["Дэлгэц","16\" төвийн мэдрэгч дэлгэц<br>8\" хойд мэдрэгч дэлгэц"],["Замын зай (клиренс)","6.6\""],["Нийт өргөн",mirrors],["Нийт өндөр","63.9\""],["Нийт урт","188.6\""]]],
+    ["Цэнэглэлт",[["Supercharging дээд хүч / төлбөрийн төрөл","250 kW хүртэл; ашигласнаар төлнө"],["Цэнэглэх хурд","15 минутад 169 миль хүртэл нэмнэ<sup>2</sup>"]]],
+    ["Баталгаа",[["Машины үндсэн баталгаа",W4],["Батерей ба хөтлөгч хэсэг",W8]]]]},
+  premRWD:{ img:"Model-Y-2-Specs-LR-AWD-Desktop-Imperial.png", alt:"Model Y-ийн үзүүлэлт", groups:[
+    ["Хөтлөгч",[["Явах зай (EPA тооцоо)","355 миль"],["Хурдатгал","5.4 сек (0-60 mph)"],["Хөтлөгч","Хойд дугуй хөтлөгч (RWD)"]]],
+    ["Хэмжээ",[["Жин (хоосон)","4,184 фунт"],["Ачааны багтаамж","76 куб фут"],["Обуд","19\" эсвэл 20\""],["Суудал","5 суудал"],["Дэлгэц","16\" төвийн мэдрэгч дэлгэц<br>8\" хойд мэдрэгч дэлгэц"],["Замын зай (клиренс)","6.6\""],["Нийт өргөн",mirrors],["Нийт өндөр","63.9\""],["Нийт урт","188.6\""]]],
+    ["Цэнэглэлт",[["Supercharging дээд хүч / төлбөрийн төрөл","250 kW хүртэл; ашигласнаар төлнө"],["Цэнэглэх хурд","15 минутад 182 миль хүртэл нэмнэ<sup>2</sup>"]]],
+    ["Баталгаа",[["Машины үндсэн баталгаа",W4],["Батерей ба хөтлөгч хэсэг",W8]]]]},
+  perf:{ img:"Model-Y-Performance-Specs-Desktop-US-Imperial.png", alt:"Model Y Performance-ийн үзүүлэлт", groups:[
+    ["Хөтлөгч · Бүх дугуй хөтлөгч",[["Явах зай (EPA тооцоо)","306 миль"],["Хурдатгал<sup>2</sup>","3.3 сек (0-60 mph)"],["Хөтлөгч",AWD]]],
+    ["Хэмжээ",[["Жин (хоосон)","4,466 фунт"],["Ачааны багтаамж","76 куб фут"],["Обуд","21\""],["Суудал","5 суудал"],["Дэлгэц","16\" төвийн мэдрэгч дэлгэц<br>8\" хойд мэдрэгч дэлгэц"],["Замын зай (клиренс)","6\""],["Нийт өргөн",mirrors],["Нийт өндөр","63.4\""],["Нийт урт","188.8\""]]],
+    ["Цэнэглэлт",[["Supercharging дээд хүч / төлбөрийн төрөл","250 kW хүртэл; ашигласнаар төлнө"],["Цэнэглэх хурд<sup>5</sup>","15 минутад 144 миль хүртэл нэмнэ"]]],
+    ["Баталгаа",[["Машины үндсэн баталгаа",W4],["Батерей ба хөтлөгч хэсэг",W8]]]]},
+  std:{ img:"Model-Y-Standard-Specs-Desktop-Imperial.png", alt:"Model Y-ийн үзүүлэлт", groups:[
+    ["Хөтлөгч · Хойд дугуй хөтлөгч",[["Явах зай (EPA тооцоо)","348 миль"],["Хурдатгал","6.8 сек (0-60 mph)"],["Хөтлөгч","Хойд дугуй хөтлөгч (RWD)"]]],
+    ["Хэмжээ",[["Жин (хоосон)","4,061 фунт"],["Ачааны багтаамж","74 куб фут"],["Обуд","18\" эсвэл 19\""],["Суудал","5 суудал"],["Дэлгэц","16\" төвийн мэдрэгч дэлгэц"],["Замын зай (клиренс)","6.4\""],["Нийт өргөн",mirrors2],["Нийт өндөр","63.8\""],["Нийт урт","188.7\""]]],
+    ["Цэнэглэлт",[["Supercharging дээд хүч / төлбөрийн төрөл","225 kW хүртэл; ашигласнаар төлнө"],["Цэнэглэх хурд<sup>7</sup>","15 минутад 166 миль хүртэл нэмнэ"]]],
+    ["Баталгаа",[["Машины үндсэн баталгаа",W4],["Батерей ба хөтлөгч хэсэг","8 жил буюу 100,000 миль, аль нь түрүүлж хүрэх"]]]]},
+  yl:{ img:"Model-Y-L-Specs-Desktop-LHD-US.png", alt:"Model Y L-ийн үзүүлэлт", groups:[
+    ["Хөтлөгч",[["Явах зай (EPA тооцоо)","332 миль"],["Хурдатгал","4.4 сек (0-60 mph)"],["Хөтлөгч",AWD]]],
+    ["Хэмжээ",[["Жин (хоосон)","4,612 фунт"],["Ачааны багтаамж","89 куб фут"],["Обуд","19\" эсвэл 20\""],["Суудал","6 суудал хүртэл"],["Дэлгэц","16\" төвийн мэдрэгч дэлгэц<br>8\" хоёр дахь эгнээний мэдрэгч дэлгэц"],["Замын зай (клиренс)","6.7\""],["Нийт өргөн",mirrors2],["Нийт өндөр","65.7\""],["Нийт урт","195.6\""]]],
+    ["Цэнэглэлт",[["Supercharging дээд хүч / төлбөрийн төрөл","250 kW хүртэл; ашигласнаар төлнө"],["Цэнэглэх хурд","15 минутад 172 миль хүртэл нэмнэ<sup>2</sup>"]]],
+    ["Баталгаа",[["Машины үндсэн баталгаа",W4],["Батерей ба хөтлөгч хэсэг",W8]]]]}
+};
+
+function renderSpec(el, key){
+  const s = SPECS[key];
+  el.dataset.target = key;
+  el.innerHTML =
+    '<div class="pic"><img src="' + IMG(s.img) + '" alt="' + s.alt + '"></div>' +
+    '<div>' + s.groups.map(g =>
+      '<div class="grp"><h4>' + g[0] + '</h4><dl>' +
+      g[1].map(r => '<div class="row"><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>').join('') +
+      '</dl></div>').join('') + '</div>';
+}
+document.querySelectorAll('.specs').forEach(el => renderSpec(el, el.dataset.target));
+
+document.querySelectorAll('.seg button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === btn));
+    renderSpec(btn.closest('section').querySelector('.specs'), btn.dataset.spec);
+  });
+});
+</script>
+</body>
+</html>
