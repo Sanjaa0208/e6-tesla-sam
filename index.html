@@ -21,15 +21,16 @@
   sup{font-size:.6em;vertical-align:super}
 
   /* Hero */
-  .hero{position:relative;min-height:100vh;color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;
+  .hero{position:relative;min-height:80vh;color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;
         background:#000 center/cover no-repeat;padding:12vh 24px 8vh}
   .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.25),rgba(0,0,0,0) 35%,rgba(0,0,0,0) 65%,rgba(0,0,0,.25));pointer-events:none}
   .hero > *{position:relative;z-index:1}
-  .hero h1{font-size:clamp(34px,6vw,56px);font-weight:500}
-  .hero .sub{color:#fff;font-size:16px;margin-top:8px;opacity:.95}
-  .hero .price{margin-top:auto;font-size:15px;color:#fff}
-  .hero .price b{font-weight:500;font-size:20px;margin-left:6px}
-  .badge{display:inline-block;margin-top:auto;padding:6px 14px;border-radius:4px;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);color:#fff;font-size:13px}
+  /* Fluid type: scales with viewport width, upper cap is high enough for large monitors */
+  .hero h1{font-size:clamp(40px,5.2vw,96px);font-weight:500;letter-spacing:-.02em;line-height:1.05}
+  .hero .sub{color:#fff;font-size:clamp(16px,1.5vw,26px);margin-top:.5em;opacity:.95}
+  .hero .price{margin-top:auto;font-size:clamp(15px,1.2vw,20px);color:#fff}
+  .hero .price b{font-weight:500;font-size:clamp(20px,1.9vw,32px);margin-left:6px}
+  .badge{display:inline-block;margin-top:auto;padding:.5em 1.1em;border-radius:4px;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);color:#fff;font-size:clamp(13px,1vw,17px)}
   .hero.light{color:var(--ink)} .hero.light *{color:var(--ink)} .hero.light::after{background:none}
   .hero.light .badge{background:rgba(0,0,0,.08)}
 
@@ -87,7 +88,7 @@
     .split,.specs{grid-template-columns:1fr;gap:28px}
     .split.rev .media{order:0}
     .band{padding:60px 0}
-    .hero{min-height:88vh}
+    .hero{min-height:80vh}
   }
 </style>
 </head>

@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/*
+ * Brand design tokens. Each --color-* becomes a Tailwind utility, e.g.
+ * --color-ink → text-ink / bg-ink / border-ink, --color-soft → bg-soft.
+ */
+@theme {
+  --color-brand-blue: #3e6ae1; /* was --blue  */
+  --color-ink: #171a20;        /* was --ink   — primary text            */
+  --color-ink-2: #393c41;      /* was --ink2  — body copy               */
+  --color-mute: #5c5e62;       /* was --mute  — captions, labels        */
+  --color-line: #d0d1d2;       /* was --line  — hairlines, borders      */
+  --color-canvas: #fff;        /* was --bg    — page background         */
+  --color-soft: #f4f4f4;       /* was --soft  — alternate band, footer  */
+
+  --font-sans: "Universal Sans Text", "Universal Sans Display", -apple-system,
+    "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Tailwind's preflight restyles <sup>; keep the original look. */
+  sup {
+    position: static;
+    font-size: 0.6em;
+    line-height: inherit;
+    vertical-align: super;
+  }
+}
